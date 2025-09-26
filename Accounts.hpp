@@ -12,12 +12,14 @@
 /******************************************** Macros Part ​****************************************** */
 #define kMaxAudit   256  ///< Maximum number of audit records per account
 
-typedef enum {
+typedef enum 
+{
     Checking = 0,   ///< Regular checking account
     Savings         ///< Savings account with possible interest
 } AccountType;
 
-typedef enum {
+typedef enum
+{
     Deposit = 0,    ///< Money deposited into the account
     Withdrawal,     ///< Money withdrawn from the account
     Fee,            ///< Fee charged to the account
@@ -25,13 +27,15 @@ typedef enum {
 } TxKind;
 
 
-typedef struct {
+typedef struct 
+{
     AccountType AccountType;  ///< Type of the account
     double apr;               ///< Annual Percentage Rate (interest rate)
     long long fee_flat_cents; ///< Flat fee amount in cents
 } AccountSettings;
 
-typedef struct {
+typedef struct 
+{
     TxKind kind;              ///< Type of transaction
     long long amount_cents;   ///< Transaction amount in cents
     long long timestamp;      ///< When the transaction occurred
